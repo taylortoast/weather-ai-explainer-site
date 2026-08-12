@@ -167,6 +167,33 @@ pre code {
   background: #f8fbff;
 }
 
+.path-list {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path-list li {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fbff;
+}
+
+.path-list span {
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.path-list code {
+  width: fit-content;
+}
+
 .command-panel p:last-child,
 .panel p:last-child,
 .panel ol:last-child {
