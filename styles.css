@@ -152,6 +152,21 @@ pre code {
   gap: 24px;
 }
 
+.visual-panel {
+  display: grid;
+  grid-template-columns: 0.9fr 1.4fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.visual-panel img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fbff;
+}
+
 .command-panel p:last-child,
 .panel p:last-child,
 .panel ol:last-child {
@@ -160,7 +175,8 @@ pre code {
 
 @media (max-width: 820px) {
   .flow,
-  .two-column {
+  .two-column,
+  .visual-panel {
     grid-template-columns: 1fr;
   }
 
