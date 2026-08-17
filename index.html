@@ -32,17 +32,18 @@
           <span class="step">01</span>
           <h2>Receive Focused PDFs</h2>
           <p>
-            The customer provides PDFs already separated by objective, such as
-            <code>course-curriculum-text-obj-2b.pdf</code> or
-            <code>AFMAN15-124-obj-3a.pdf</code>.
+          Place current PDFs in <code>docs/AI-References/</code>. Name each
+          objective-specific file with <code>Obj-&lt;code&gt;</code>, such as
+          <code>AFMAN-15-124-Obj-3a.pdf</code>.
           </p>
         </article>
         <article>
           <span class="step">02</span>
           <h2>Run the Distiller</h2>
           <p>
-            The distiller extracts the text, creates a markdown file, and records
-            which objective the file supports.
+          Double-click <code>distill-ai-references.cmd</code>. It processes every
+          objective-named PDF in the folder, creates markdown files, and records
+          which objective each file supports.
           </p>
         </article>
         <article>
@@ -63,11 +64,11 @@
           objective code in the filename using <code>obj-&lt;code&gt;</code>.
         </p>
         <ul class="examples">
-          <li><code>course-curriculum-text-obj-2b.pdf</code></li>
-          <li><code>course-curriculum-text-obj-3a.pdf</code></li>
-          <li><code>AFMAN15-124-obj-3a.pdf</code></li>
-          <li><code>AFMAN15-124-obj-3b.pdf</code></li>
-          <li><code>DAFI15-129-obj-5a.pdf</code></li>
+          <li><code>BLK-1-Unit-4-Obj-4c-PIREPS-and-TAFS.pdf</code></li>
+          <li><code>AFMAN-15-124-Obj-3a.pdf</code></li>
+          <li><code>AFMAN-15-124-Obj-3b.pdf</code></li>
+          <li><code>AFMAN-15-124-Obj-5d.pdf</code></li>
+          <li><code>AFMAN-15-124-Obj-6a.pdf</code></li>
         </ul>
       </section>
 
@@ -92,21 +93,23 @@
       </section>
 
       <section class="panel command-panel">
-        <h2>Run the Command</h2>
-        <p>From the Weather AI project root:</p>
-        <pre><code>python .\local-agent\tools\distill-pdf.py .\docs\AI-References\course-curriculum-text-obj-2b.pdf</code></pre>
-        <p>
-          The objective is inferred from <code>obj-2b</code>. If a filename does
-          not include the objective code, pass it manually:
-        </p>
-        <pre><code>python .\local-agent\tools\distill-pdf.py .\docs\AI-References\some-reference.pdf --objective 2B</code></pre>
+          <h2>Run the Distiller</h2>
+          <p>From the Weather AI project root:</p>
+          <pre><code>1. Place PDFs in docs\AI-References\
+2. Double-click distill-ai-references.cmd
+3. Review local-agent\course\references\</code></pre>
+          <p>
+          The objective is inferred from <code>Obj-&lt;code&gt;</code>. Files without
+          an objective code are listed as skipped so they can be assigned safely
+          instead of being attached to the wrong evaluation scope.
+          </p>
       </section>
 
       <section class="panel two-column">
         <div>
           <h2>What Gets Created</h2>
-          <p>The distiller writes an AI-readable markdown file:</p>
-          <pre><code>local-agent/course/references/course-curriculum-text-obj-2b.md</code></pre>
+          <p>The distiller writes AI-readable markdown files:</p>
+          <pre><code>local-agent/course/references/blk-1-unit-4-obj-4c-pireps-and-tafs.md</code></pre>
           <p>It also updates the objective reference catalog:</p>
           <pre><code>local-agent/course/reference-manifest.json</code></pre>
         </div>
