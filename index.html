@@ -3,136 +3,59 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Weather AI Reference Distiller</title>
+    <title>333 TRS Weather AI Guide</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <main class="page">
-      <header class="hero">
-        <p class="eyebrow">335 TRS Weather AI</p>
-        <h1>Reference Distiller Usage</h1>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="brand" href="index.html">333 TRS <span>Weather AI</span></a>
+        <div class="nav-links">
+          <a href="source-pdfs.html">Source PDFs</a>
+          <a href="distiller.html">Distiller</a>
+          <a href="servers.html">Local site</a>
+        </div>
+      </nav>
+
+      <header class="hero home-hero">
+        <p class="eyebrow">A practical local runbook</p>
+        <h1>From source PDFs to useful feedback.</h1>
         <p class="lede">
-          The distiller turns objective-focused PDF references into AI-readable
-          markdown files and links each file to the correct evaluation objective.
+          Three short guides explain where reference files live, how to distill
+          them, and how the local evaluator turns selected objectives and student
+          workbooks into instructor-review feedback.
         </p>
       </header>
 
-      <section class="panel">
-        <h2>The Simple Idea</h2>
-        <p>
-          Instructors select objectives in the evaluator. They do not select
-          reference PDFs directly. When an objective is selected, the local AI
-          automatically receives the distilled reference files assigned to that
-          objective.
-        </p>
-      </section>
-
-      <section class="flow" aria-label="Distiller workflow">
-        <article>
-          <span class="step">01</span>
-          <h2>Receive Focused PDFs</h2>
-          <p>
-          Place current PDFs in <code>docs/AI-References/</code>. Name each
-          objective-specific file with <code>Obj-&lt;code&gt;</code>, such as
-          <code>AFMAN-15-124-Obj-3a.pdf</code>.
-          </p>
-        </article>
-        <article>
-          <span class="step">02</span>
+      <section class="guide-grid" aria-label="Guide sections">
+        <a class="guide-card" href="source-pdfs.html">
+          <span class="card-number">01</span>
+          <h2>Source PDFs</h2>
+          <p>File location, objective naming, and what to do when a source supports more than one objective.</p>
+          <span class="card-link">Prepare the references →</span>
+        </a>
+        <a class="guide-card" href="distiller.html">
+          <span class="card-number">02</span>
           <h2>Run the Distiller</h2>
-          <p>
-          Double-click <code>distill-ai-references.cmd</code>. It processes every
-          objective-named PDF in the folder, creates markdown files, and records
-          which objective each file supports.
-          </p>
-        </article>
-        <article>
-          <span class="step">03</span>
-          <h2>Select Objectives</h2>
-          <p>
-            The evaluator scope stays clean: selecting objective
-            <code>2B</code> automatically includes every distilled file linked
-            to <code>2B</code>.
-          </p>
-        </article>
+          <p>Use the one-click CMD launcher, understand the generated Markdown, and verify the manifest.</p>
+          <span class="card-link">Distill and verify →</span>
+        </a>
+        <a class="guide-card" href="servers.html">
+          <span class="card-number">03</span>
+          <h2>Run the Local Site</h2>
+          <p>Start LM Studio and both local servers, then follow the feedback path from workbook to result.</p>
+          <span class="card-link">Start the evaluator →</span>
+        </a>
       </section>
 
-      <section class="panel">
-        <h2>File Naming Pattern</h2>
-        <p>
-          Put focused PDFs in <code>docs/AI-References/</code>. Include the
-          objective code in the filename using <code>obj-&lt;code&gt;</code>.
-        </p>
-        <ul class="examples">
-          <li><code>BLK-1-Unit-4-Obj-4c-PIREPS-and-TAFS.pdf</code></li>
-          <li><code>AFMAN-15-124-Obj-3a.pdf</code></li>
-          <li><code>AFMAN-15-124-Obj-3b.pdf</code></li>
-          <li><code>AFMAN-15-124-Obj-5d.pdf</code></li>
-          <li><code>AFMAN-15-124-Obj-6a.pdf</code></li>
-        </ul>
-      </section>
-
-      <section class="panel visual-panel">
-        <div>
-          <h2>Where the Files Go</h2>
-          <p>
-            Focused PDFs start in <code>docs/AI-References/</code>. The
-            distiller writes markdown into <code>local-agent/course/references/</code>
-            and updates the manifest that connects each file to an objective.
-          </p>
-          <ul class="path-list">
-            <li><span>Input PDFs</span><code>docs/AI-References/</code></li>
-            <li><span>Distilled markdown</span><code>local-agent/course/references/</code></li>
-            <li><span>Objective catalog</span><code>local-agent/course/reference-manifest.json</code></li>
-          </ul>
-        </div>
-        <img
-          src="assets/distiller-directory-structure.png"
-          alt="Directory structure showing AI reference PDFs, distilled markdown references, and the reference manifest"
-        >
-      </section>
-
-      <section class="panel command-panel">
-          <h2>Run the Distiller</h2>
-          <p>From the Weather AI project root:</p>
-          <pre><code>1. Place PDFs in docs\AI-References\
-2. Double-click distill-ai-references.cmd
-3. Review local-agent\course\references\</code></pre>
-          <p>
-          The objective is inferred from <code>Obj-&lt;code&gt;</code>. Files without
-          an objective code are listed as skipped so they can be assigned safely
-          instead of being attached to the wrong evaluation scope.
-          </p>
-      </section>
-
-      <section class="panel two-column">
-        <div>
-          <h2>What Gets Created</h2>
-          <p>The distiller writes AI-readable markdown files:</p>
-          <pre><code>local-agent/course/references/blk-1-unit-4-obj-4c-pireps-and-tafs.md</code></pre>
-          <p>It also updates the objective reference catalog:</p>
-          <pre><code>local-agent/course/reference-manifest.json</code></pre>
-        </div>
-        <div>
-          <h2>What the Catalog Means</h2>
-          <p>
-            Each catalog entry says, "this markdown file belongs to this
-            objective." The evaluator reads that catalog to build the objective
-            list and the local agent reads it to gather the correct context.
-          </p>
+      <section class="panel flow-panel">
+        <p class="eyebrow">The operating loop</p>
+        <div class="flow-line">
+          <span>Source PDFs</span><b>→</b><span>Distilled references</span><b>→</b><span>Selected objectives</span><b>→</b><span>Feedback</span>
         </div>
       </section>
 
-      <section class="panel">
-        <h2>Before Evaluating</h2>
-        <ol>
-          <li>Distill each customer-provided objective PDF.</li>
-          <li>Start the local evaluator and local agent.</li>
-          <li>Select the objective or objectives in Section 02.</li>
-          <li>Upload student workbooks and evaluate locally.</li>
-          <li>Review the AI result and confirm cited source pages before use.</li>
-        </ol>
-      </section>
+      <footer class="site-footer">Local-first documentation for the 333 TRS Weather AI evaluator.</footer>
     </main>
   </body>
 </html>
