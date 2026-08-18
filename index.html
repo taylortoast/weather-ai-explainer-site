@@ -3,21 +3,27 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>333 TRS Weather AI Guide</title>
+    <title>335 TRS Weather AI Guide</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
   </head>
-  <body>
+  <body class="overview-page">
     <main class="page">
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="brand" href="index.html">333 TRS <span>Weather AI</span></a>
-        <div class="nav-links">
-          <a href="source-pdfs.html">Source PDFs</a>
-          <a href="distiller.html">Distiller</a>
-          <a href="servers.html">Local site</a>
+        <a class="brand" href="index.html">335 TRS <span>Weather AI</span></a>
+        <div class="page-switcher">
+          <a class="switch-arrow" href="servers.html" aria-label="Previous page: Local site">←</a>
+          <div class="nav-links">
+            <a class="active" href="index.html" aria-current="page"><span>00</span>Overview</a>
+            <a href="source-pdfs.html"><span>01</span>Source PDFs</a>
+            <a href="distiller.html"><span>02</span>Distiller</a>
+            <a href="servers.html"><span>03</span>Local site</a>
+          </div>
+          <a class="switch-arrow" href="source-pdfs.html" aria-label="Next page: Source PDFs">→</a>
         </div>
       </nav>
 
-      <header class="hero home-hero">
+      <header class="page-header">
         <p class="eyebrow">A practical local runbook</p>
         <h1>From source PDFs to useful feedback.</h1>
         <p class="lede">
@@ -55,7 +61,7 @@
         </div>
       </section>
 
-      <footer class="site-footer">Local-first documentation for the 333 TRS Weather AI evaluator.</footer>
+      <footer class="site-footer">Local-first documentation for the 335 TRS Weather AI evaluator.</footer>
     </main>
   </body>
 </html>
